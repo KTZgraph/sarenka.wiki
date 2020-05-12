@@ -331,3 +331,29 @@ Vary: Accept
     ]
 }
 ```
+
+# Wyszukiwanie danych dla imagemagick po liście
+# http://127.0.0.1:8000/analyzer/imagemagick/list
+
+HTTP 200 OK
+Allow: GET, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+```json
+
+{
+    "7.0.7-28": [
+        {
+            "code": "CVE-2019-10131",
+            "summary": "An off-by-one read vulnerability was discovered in ImageMagick before version 7.0.7-28 in the formatIPTCfromBuffer function in coders/meta.c. A local attacker may use this flaw to read beyond the end of the buffer or to crash the program."
+        }
+    ],
+    "7.0.8-26 Q16": [
+        {
+            "code": "CVE-2019-11470",
+            "summary": "The cineon parsing component in ImageMagick 7.0.8-26 Q16 allows attackers to cause a denial-of-service (uncontrolled resource consumption) by crafting a Cineon image with an incorrect claimed image size. This occurs because ReadCINImage in coders/cin.c lacks a check for insufficient image data in a file."
+        }
+    ]
+}
+```
